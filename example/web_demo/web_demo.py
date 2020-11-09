@@ -38,16 +38,21 @@ def match_url():
         mgeom_wkt = result.mgeom.export_wkt()
     # logging.info('Probs %s',probs)
     endtime = time.time()
-    # logging.info('%s', result)
+    logging.info('%s', result)
     # logging.info('Time cost: %s', result[2])
-    # print "Result is ",result
-    # print "Result geom is ",result.mgeom
+    # print ("Result is ",result)
+    # print ("Result geom is ",result.mgeom)
     if (mgeom_wkt!=""):
-        print "Matched"
+        # print ("Matched")
+        # print ("Matched path (cpath): ", list(result.cpath))
+        # print ("Matched link for each point (opath): ", list(result.opath))
+        # print ("Matched link index (indicies): ",list(result.indices))
+        # print ("Matched geometry (mgeom): ",result.mgeom.export_wkt())
+        # print ("Matched point (pgeom) ", result.pgeom.export_wkt())
         response_json = {"wkt":mgeom_wkt,"state":1}
         return jsonify(response_json)
     else:
-        print "Not matched"
+        print ("Not matched")
         return jsonify({"state":0})
 
 def start_tornado(app, port=5000):
@@ -82,5 +87,5 @@ def start_from_terminal(app):
     else:
         start_tornado(app, opts.port)
 if __name__ == '__main__':
-    logging.getLogger().setLevel(logging.INFO)
+    logging.getLogger().setLevel(logging.DEBUG)
     start_from_terminal(app)
