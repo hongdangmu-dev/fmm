@@ -18,8 +18,12 @@ import numpy as np
 app = flask.Flask(__name__,static_url_path='/static')
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 
-@app.route('/demo')
+@app.route('/')
 def index():
+    return flask.render_template('demo.html')
+
+@app.route('/demo')
+def demo():
     return flask.render_template('demo.html')
 
 #@app.route('/static/<path:path>')
@@ -30,7 +34,7 @@ def index():
 def match_url():
     # print(flask.request.args)
     wkt = str(flask.request.args.get('wkt', ''))
-    logging.info('WKT get in python: %s', wkt)
+    # logging.info('WKT get in python: %s', wkt)
     starttime = time.time()
     result = app.mapmatcher.match_wkt(wkt)
     mgeom_wkt = ""
@@ -38,21 +42,16 @@ def match_url():
         mgeom_wkt = result.mgeom.export_wkt()
     # logging.info('Probs %s',probs)
     endtime = time.time()
-    logging.info('%s', result)
+    # logging.info('%s', result)
     # logging.info('Time cost: %s', result[2])
-    # print ("Result is ",result)
-    # print ("Result geom is ",result.mgeom)
+    # print "Result is ",result
+    # print "Result geom is ",result.mgeom
     if (mgeom_wkt!=""):
-        # print ("Matched")
-        # print ("Matched path (cpath): ", list(result.cpath))
-        # print ("Matched link for each point (opath): ", list(result.opath))
-        # print ("Matched link index (indicies): ",list(result.indices))
-        # print ("Matched geometry (mgeom): ",result.mgeom.export_wkt())
-        # print ("Matched point (pgeom) ", result.pgeom.export_wkt())
+        # print "Matched"
         response_json = {"wkt":mgeom_wkt,"state":1}
         return jsonify(response_json)
     else:
-        print ("Not matched")
+        # print "Not matched"
         return jsonify({"state":0})
 
 def start_tornado(app, port=5000):
@@ -60,7 +59,7 @@ def start_tornado(app, port=5000):
         tornado.wsgi.WSGIContainer(app))
     http_server.listen(port)
     print("Tornado server starting on port {}".format(port))
-    print("Visit http://localhost:{}/demo to check the demo".format(port))
+    print("Visit http://localhost:{} to check the demo".format(port))
     tornado.ioloop.IOLoop.instance().start()
 def start_from_terminal(app):
     """
@@ -87,5 +86,5 @@ def start_from_terminal(app):
     else:
         start_tornado(app, opts.port)
 if __name__ == '__main__':
-    logging.getLogger().setLevel(logging.DEBUG)
+    logging.getLogger().setLevel(logging.INFO)
     start_from_terminal(app)
