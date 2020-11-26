@@ -10,10 +10,7 @@ node_modules/
 # Doc files
 
 docs/html
-
-# Mac
-
-**/.DS_Store
+ubodt.txt
 
 # Mac
 
