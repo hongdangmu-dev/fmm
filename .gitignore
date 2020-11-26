@@ -5,6 +5,7 @@ output/
 dist/
 test/bin/
 test/log/
+node_modules/
 
 # Doc files
 
