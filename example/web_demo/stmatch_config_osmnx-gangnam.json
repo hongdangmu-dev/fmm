@@ -1,16 +1,13 @@
 {
     "input": {
         "network": {
-            "file": "./osmnx/gangnam/edges.shp",
+            "file": "../data/gangnam/edges.shp",
             "id": "fid",
             "source": "u",
             "target": "v"
-        },
-        "ubodt": {
-            "file": "./osmnx/gangnam/ubodt.txt"
         }
     },
-    "model": "fmm",
+    "model": "stmatch",
     "parameters": {
         "k": 64,
         "r": 0.0005,
@@ -18,7 +15,7 @@
         "reverse_tolerance": 0.3
     },
     "other": {
-        "log_level": "1",
+        "log_level": 1,
         "use_omp": true
     }
 }

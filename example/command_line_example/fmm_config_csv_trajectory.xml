@@ -2,14 +2,14 @@
 <config>
   <input>
     <ubodt>
-      <file>../data/ubodt.txt</file>
+      <file>../data/sample/ubodt.txt</file>
     </ubodt>
     <network>
-      <file>../data/edges.shp</file>
+      <file>../data/sample/edges.shp</file>
       <id>id</id>
     </network>
     <gps>
-      <file>../data/trips.csv</file>
+      <file>../data/sample/trips.csv</file>
       <id>id</id>
       <geom>geom</geom>
     </gps>
@@ -21,6 +21,6 @@
     <gps_error>0.5</gps_error>
   </parameters>
   <output>
-    <file>mr.txt</file>
+    <file>../data/sample/mr.txt</file>
   </output>
 </config>

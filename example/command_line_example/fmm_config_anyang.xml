@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <input>
+    <ubodt>
+      <file>../data/anyang/ubodt.txt</file>
+    </ubodt>
+    <network>
+      <file>../data/anyang/edges.shp</file>
+      <id>fid</id>
+      <source>u</source>
+      <target>v</target>
+      <mode>bike</mode>
+    </network>
+    <gps>
+      <file>../data/anyang/trips.csv</file>
+      <id>id</id>
+      <geom>start-geton</geom>
+    </gps>
+  </input>
+  <parameters>
+    <k>4</k>
+    <r>0.0027</r>
+    <gps_error>‭0.0004</gps_error>
+    <pf>0</pf>
+  </parameters>
+  <output>
+    <file>../data/anyang/fmm-mr.txt</file>
+  </output>
+</config>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <input>
+    <network>
+      <file>../data/anyang/edges.shp</file>
+      <id>fid</id>
+      <source>u</source>
+      <target>v</target>
+      <mode>bike</mode>
+    </network>
+    <gps>
+      <file>../data/anyang/trips.csv</file>
+      <id>id</id>
+      <geom>start-geton</geom>
+    </gps>
+  </input>
+  <parameters>
+    <k>8</k>
+    <r>0.005</r>
+    <gps_error>0.0004</gps_error>
+  </parameters>
+  <output>
+    <!-- <fields>
+      <all/>
+    </fields> -->
+    <file>../data/anyang/stmatch-mr.txt</file>
+  </output>
+  <other>
+    <log_level>1</log_level>
+    <use_omp/>
+  </other>
+</config>

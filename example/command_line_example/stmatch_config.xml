@@ -2,11 +2,11 @@
 <config>
   <input>
     <network>
-      <file>../data/edges.shp</file>
+      <file>../data/sample/edges.shp</file>
       <id>id</id>
     </network>
     <gps>
-      <file>../data/trips.shp</file>
+      <file>../data/sample/trips.shp</file>
       <id>id</id>
     </gps>
   </input>
@@ -16,7 +16,7 @@
     <gps_error>0.5</gps_error>
   </parameters>
   <output>
-    <file>mr.txt</file>
+    <file>../data/sample/mr.txt</file>
   </output>
   <other>
     <log_level>2</log_level>

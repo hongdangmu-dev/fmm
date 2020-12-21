@@ -2,7 +2,7 @@
 <config>
   <input>
     <network>
-      <file>../data/edges.shp</file>
+      <file>../data/sample/edges.shp</file>
       <id>id</id>
       <source>source</source>
       <target>target</target>
@@ -12,7 +12,7 @@
     <delta>3</delta>
   </parameters>
   <output>
-    <file>../data/ubodt.txt</file>
+    <file>../data/sample/ubodt.txt</file>
   </output>
   <other>
     <log_level>2</log_level>
