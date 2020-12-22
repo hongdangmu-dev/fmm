@@ -1,0 +1,20 @@
+name: py36
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - ipykernel
+  - python=3.6
+  - ipyleaflet
+  - flask
+  - shapely
+  - numpy
+  - folium
+  - bqplot
+  - tornado
+  - pandas
+  - geopandas
+  - osmnx
+  - jupyterlab
+  - nodejs
+prefix: D:\work\env\anaconda3\envs\py36

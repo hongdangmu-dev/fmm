@@ -1,0 +1,10 @@
+name: py27
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=2.7
+  - ipykernel
+  - ipywidgets
+  - nodejs
+prefix: D:\work\env\anaconda3\envs\py27
