@@ -43,8 +43,4 @@ python web_demo.py -c fmm_config.json
 python web_demo.py -c stmatch_config.json
 ```
 
-Visit `http://localhost:5000/demo` in your browser.
-
-You should be able to see
-
-![demo](https://github.com/cyang-kth/fmm/blob/master/img/demo3.gif?raw=true)
+Visit `http://localhost:5000` in your browser.
