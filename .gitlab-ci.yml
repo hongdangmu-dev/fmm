@@ -14,12 +14,14 @@ build:
   tags:
     - linux
   before_script:
-    - whoami
-    - cat /etc/apt/sources.list
+    # Add PPA(Personal Package Archive) link
     # https://launchpad.net/~ubuntugis/+archive/ubuntu/ppa
     - echo "deb http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee /etc/apt/sources.list.d/ubuntugis.list
     - echo "deb-src http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee -a /etc/apt/sources.list.d/ubuntugis.list
+    # Import GPG Key
+    - apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 6B827C12C2D425E227EDCA75089EBE08314DF160
     - apt-get -q update
+    - apt-get install -y certbot
     - apt-get install -y software-properties-common
     - apt-get -y install libboost-dev libboost-serialization-dev libgdal-dev make cmake
     - apt-get -y install gdal-bin
