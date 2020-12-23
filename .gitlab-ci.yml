@@ -31,7 +31,7 @@ build:
     - cd build
     - cmake ..
     - make -j 4
-    - sudo make install
+    - make install
   artifacts:
     paths:
       - build/
