@@ -14,11 +14,12 @@ build:
   tags:
     - linux
   before_script:
-    - apt-get install software-properties-common
-    - add-apt-repository -y ppa:ubuntugis/ppa;
-    - apt-get -q update;
-    - apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake;
-    - apt-get -y install swig python-dev;
+    - whoami
+#    - sudo apt-get install software-properties-common
+    - sudo add-apt-repository -y ppa:ubuntugis/ppa;
+    - sudo apt-get -q update;
+    - sudo apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake;
+    - sudo apt-get -y install swig python-dev;
   script:
     - mkdir -p build
     - cd build
