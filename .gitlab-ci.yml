@@ -1,15 +1,41 @@
-image: alpine:latest
+#image: alpine:latest
+image: gitlab/gitlab-runner:ubuntu-16.04
 
-pages:
-  stage: deploy
+stages:
+  - build
+  - test
+#  - staging
+
+cache:
+  paths:
+    - build/
+
+build:
+  stage: build
+  tags:
+    - linux
+  before_script:
+    - sudo add-apt-repository -y ppa:ubuntugis/ppa;
+    - sudo apt-get -q update;
+    - sudo apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake;
+    - sudo apt-get -y install swig python-dev;
   script:
-    - echo 'Starting deploy..'
-    - mkdir .public
-    - cp -r * .public
-    - mv .public public
+    - mkdir -p build
+    - cd build
+    - cmake ..
+    - make -j 4
+    - sudo make install
   artifacts:
     paths:
-      - public
-    expire_in: 7 day
-  only:
-    - master
+      - build/
+    expire_in: 1 week
+
+test:
+  stage: test
+  script:
+    - fmm
+    - stmatch
+    - ubodt_gen
+    - cd ../example/python
+    - which python
+    - python fmm_test.py
