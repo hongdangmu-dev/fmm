@@ -16,12 +16,14 @@ build:
   before_script:
     - whoami
     - cat /etc/apt/sources.list
+    - cat /etc/apt/sources.list.d
     - apt-get -q update
     # https://launchpad.net/~ubuntugis/+archive/ubuntu/ppa
-    - deb http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main
-    - deb-src http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main
+    - echo "deb http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee -a /etc/apt/source.list.d/ubuntugis.list
+    - echo "deb-src http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | | tee -a /etc/apt/source.list.d/ubuntugis.list
     - apt-get install -y software-properties-common
-    - apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake
+    - apt-get -y install libboost-dev libboost-serialization-dev libgdal-dev make cmake
+    - apt-get -y -t xenial gdal-bin
     - apt-get -y install swig python-dev
   script:
     - mkdir -p build
