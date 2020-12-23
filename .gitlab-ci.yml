@@ -14,6 +14,7 @@ build:
   tags:
     - linux
   before_script:
+    - apt-get install software-properties-common
     - add-apt-repository -y ppa:ubuntugis/ppa;
     - apt-get -q update;
     - apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake;
