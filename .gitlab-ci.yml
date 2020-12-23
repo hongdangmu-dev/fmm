@@ -16,12 +16,11 @@ build:
   before_script:
     - whoami
     - cat /etc/apt/sources.list
-#    - add-apt-repository -y ppa:ubuntugis/ppa;
-    - apt-get update
-    - apt-get install software-properties-common
-    - apt-get -q update;
-    - apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake;
-    - apt-get -y install swig python-dev;
+#    - add-apt-repository -y ppa:ubuntugis/ppa
+    - apt-get -q update
+    - apt-get install -y software-properties-common
+    - apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake
+    - apt-get -y install swig python-dev
   script:
     - mkdir -p build
     - cd build
