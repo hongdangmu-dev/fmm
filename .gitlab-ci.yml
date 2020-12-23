@@ -14,10 +14,10 @@ build:
   tags:
     - linux
   before_script:
-    - sudo add-apt-repository -y ppa:ubuntugis/ppa;
-    - sudo apt-get -q update;
-    - sudo apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake;
-    - sudo apt-get -y install swig python-dev;
+    - add-apt-repository -y ppa:ubuntugis/ppa;
+    - apt-get -q update;
+    - apt-get -y install libboost-dev libboost-serialization-dev gdal-bin libgdal-dev make cmake;
+    - apt-get -y install swig python-dev;
   script:
     - mkdir -p build
     - cd build
