@@ -16,10 +16,10 @@ build:
   before_script:
     - whoami
     - cat /etc/apt/sources.list
-    - apt-get -q update
     # https://launchpad.net/~ubuntugis/+archive/ubuntu/ppa
-    - echo "deb http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee -a /etc/apt/source.list
-    - echo "deb-src http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee -a /etc/apt/source.list
+    - echo "deb http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee /etc/apt/sources.list.d/ubuntugis.list
+    - echo "deb-src http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee -a /etc/apt/sources.list.d/ubuntugis.list
+    - apt-get -q update
     - apt-get install -y software-properties-common
     - apt-get -y install libboost-dev libboost-serialization-dev libgdal-dev make cmake
     - apt-get -y install gdal-bin
