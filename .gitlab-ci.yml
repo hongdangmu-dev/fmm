@@ -16,7 +16,6 @@ build:
   before_script:
     - whoami
     - cat /etc/apt/sources.list
-    - cat /etc/apt/sources.list.d
     - apt-get -q update
     # https://launchpad.net/~ubuntugis/+archive/ubuntu/ppa
     - echo "deb http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee -a /etc/apt/source.list.d/ubuntugis.list
