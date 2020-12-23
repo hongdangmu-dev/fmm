@@ -1,24 +1,32 @@
-# image: ubuntu:xenial
+image: ubuntu:xenial
 
 stages:
   - build
-  - deploy
 
-# cache:
-#   paths:
-#     - build/
-
-build-docker:
-  image: docker:latest
+build:
   stage: build
   before_script:
-    - echo "Starting docker build.."
+    # Add PPA(Personal Package Archive) link
+    # https://launchpad.net/~ubuntugis/+archive/ubuntu/ppa
+    - echo "deb http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee /etc/apt/sources.list.d/ubuntugis.list
+    - echo "deb-src http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee -a /etc/apt/sources.list.d/ubuntugis.list
+    # Import GPG Key
+    - apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 6B827C12C2D425E227EDCA75089EBE08314DF160
+    - apt-get -q update
+    - apt-get install -y certbot
+    - apt-get install -y software-properties-common
+    - apt-get -y install libboost-dev libboost-serialization-dev libgdal-dev make cmake
+    - apt-get -y install gdal-bin
+    - apt-get -y install swig python-dev
   script:
-    - docker -H $CI_REGISTRY build -f docker/Dockerfile -t $CI_COMMIT_REF_NAME .
-    - docker -H $CI_REGISTRY images
-
-deploy-docker:
-  image: docker:latest
-  stage: deploy
-  script:
-    - docker -H $CI_REGISTRY run -d --rm -p 5000:5000 --name "$CI_COMMIT_REF_NAME" "$CI_COMMIT_REF_NAME"
+    - mkdir -p build
+    - cd build
+    - cmake ..
+    - make -j 4
+    - make install
+    - fmm
+    - stmatch
+    - ubodt_gen
+    - cd ../example/python
+    - which python
+    - python fmm_test.py
