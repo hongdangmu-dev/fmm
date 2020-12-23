@@ -22,7 +22,7 @@ build:
     - echo "deb-src http://ppa.launchpad.net/ubuntugis/ppa/ubuntu xenial main" | tee -a /etc/apt/source.list
     - apt-get install -y software-properties-common
     - apt-get -y install libboost-dev libboost-serialization-dev libgdal-dev make cmake
-    - apt-get -y -t xenial gdal-bin
+    - apt-get -y install gdal-bin
     - apt-get -y install swig python-dev
   script:
     - mkdir -p build
