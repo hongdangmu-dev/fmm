@@ -1,7 +1,8 @@
 FROM ubuntu:16.04
 
-# Install requirements...
-RUN apt-get update && apt-get install -y \
+# Install requirements
+RUN apt-get update && apt-get install -y --no-install-recommends apt-utils
+RUN apt-get install -y \
     build-essential software-properties-common\
     libboost-dev libboost-serialization-dev libssl-dev \
     cmake vim\
@@ -32,7 +33,7 @@ EXPOSE 5000
 
 COPY ./example $HOME/example
 ENV BASEPATH=$HOME/example/web_demo
-ENV CONFIG=stmatch_config.json
+ENV CONFIG=stmatch_config_osmnx-daegu.json
 ENV SCRIPT=web_demo.py
 
 CMD cd "$BASEPATH" && python "$SCRIPT" -c "$CONFIG"
