@@ -1,0 +1,21 @@
+# Override Default AutoDeployApp values
+# https://gitlab.com/gitlab-org/charts/auto-deploy-app/-/blob/master/values.yaml
+service:
+  internalPort: 5000
+ingress:
+  tls:
+    enabled: false
+  annotations:
+    # Set file size limit to 100MiB
+    nginx.org/client-max-body-size: "200m"
+    nginx.ingress.kubernetes.io/proxy-body-size: "200m"
+#    # type of authentication
+#    nginx.ingress.kubernetes.io/auth-type: basic
+#    # name of the secret that contains the user/password definitions
+#    nginx.ingress.kubernetes.io/auth-secret: default/basic-auth-dev
+#    # message to display with an appropriate context why the authentication is required
+#    nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required - dev'
+
+
+postgresql:
+  enabled: false

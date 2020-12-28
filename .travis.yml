@@ -26,5 +26,5 @@ script:
   - python fmm_test.py
 branches:
   only:
-  - master
-  - osm
+    - master
+    - osm
