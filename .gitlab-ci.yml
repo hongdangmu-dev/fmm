@@ -70,20 +70,7 @@ production:
     name: production
     url: http://$CI_PROJECT_NAME.$KUBE_INGRESS_BASE_DOMAIN
   rules:
-    - if: '$CI_KUBERNETES_ACTIVE == null || $CI_KUBERNETES_ACTIVE == ""'
-      when: never
-    - if: '$STAGING_ENABLED'
-      when: never
     - if: '$CI_COMMIT_BRANCH == "master"'
-
-production_manual:
-  extends: .production
-  allow_failure: false
-  rules:
-    - if: '$CI_KUBERNETES_ACTIVE == null || $CI_KUBERNETES_ACTIVE == ""'
-      when: never
-    - if: '$CI_COMMIT_BRANCH == "master" && $STAGING_ENABLED'
-      when: manual
 
 
 # NOTE: These links point to the latest templates for development in GitLab canonical project,
