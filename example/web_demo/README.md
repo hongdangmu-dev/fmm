@@ -30,8 +30,8 @@ tar -xvf data/data.tar.gz -C data
 
 ```bash
 # Precompute UBODT file
-ubodt_gen --network data/edges.shp --network_id fid --source u --target v \
---delta 0.03 -o data/ubodt.txt --use_omp
+ubodt_gen --network ../data/sample/edges.shp --network_id fid --source u --target v \
+--delta 0.03 -o ../data/sample/ubodt.txt --use_omp
 # Start the web app
 python web_demo.py -c fmm_config.json
 ```

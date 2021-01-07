@@ -7,6 +7,7 @@
     <network>
       <file>../data/sample/edges.shp</file>
       <id>id</id>
+      <mode>all</mode>
     </network>
     <gps>
       <file>../data/sample/trips.csv</file>

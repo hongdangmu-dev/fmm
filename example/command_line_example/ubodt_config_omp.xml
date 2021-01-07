@@ -6,6 +6,7 @@
       <id>id</id>
       <source>source</source>
       <target>target</target>
+      <mode>all</mode>
     </network>
   </input>
   <parameters>

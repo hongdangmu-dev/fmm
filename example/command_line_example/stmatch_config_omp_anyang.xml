@@ -6,7 +6,7 @@
       <id>fid</id>
       <source>u</source>
       <target>v</target>
-      <mode>bike</mode>
+      <mode>all</mode>
     </network>
     <gps>
       <file>../data/anyang/trips.csv</file>
