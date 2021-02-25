@@ -1,10 +1,10 @@
 {
     "input": {
         "network": {
-            "file": "../data/sample/edges.shp",
-            "id": "id",
-            "source": "source",
-            "target": "target"
+            "file": "../data/web_demo/edges.shp",
+            "id": "fid",
+            "source": "u",
+            "target": "v"
         }
     },
     "model": "stmatch",
